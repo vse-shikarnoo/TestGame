@@ -1,0 +1,23 @@
+{
+    "name": "Seans.Missions.Editor",
+    "rootNamespace": "Seans.Missions.Editor",
+    "references": [
+        "Seans.Core",
+        "Seans.Puzzles",
+        "Seans.UI",
+        "Seans.Missions",
+        "Unity.InputSystem",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
