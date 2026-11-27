@@ -50,14 +50,14 @@ namespace Seans.Missions
             {
                 _hintStyle = new GUIStyle(GUI.skin.label)
                 {
-                    fontSize = 14,
+                    fontSize = 20,
                     alignment = TextAnchor.UpperRight
                 };
-                _hintStyle.normal.textColor = new Color(1f, 1f, 1f, 0.6f);
+                _hintStyle.normal.textColor = new Color(1f, 1f, 1f, 0.7f);
             }
 
             GUI.Label(
-                new Rect(Screen.width - 330f, 10f, 320f, 24f),
+                new Rect(Screen.width - 430f, 10f, 420f, 30f),
                 "F9 — сбросить демо",
                 _hintStyle);
         }

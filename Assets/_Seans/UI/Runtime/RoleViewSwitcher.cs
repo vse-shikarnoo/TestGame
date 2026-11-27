@@ -54,9 +54,22 @@ namespace Seans.UI
         private void Apply(PlayerRole role)
         {
             bool isPatient = role == PlayerRole.Patient;
+
+            // Keep the patient camera alive so the Game view always has a rendering camera.
+            // Only the player input is switched off while Echo is active.
             if (patientViewRoot != null)
             {
-                patientViewRoot.SetActive(isPatient);
+                IPlayerView playerView = patientViewRoot.GetComponentInChildren<IPlayerView>(true);
+                if (playerView != null)
+                {
+                    playerView.SetInputEnabled(isPatient);
+                }
+                else
+                {
+                    Debug.LogWarning(
+                        "[Seans.RoleViewSwitcher] IPlayerView not found under patientViewRoot.",
+                        patientViewRoot);
+                }
             }
 
             if (echoViewRoot != null)

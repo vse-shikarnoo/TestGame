@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 namespace Seans.Missions
 {
     [RequireComponent(typeof(CharacterController))]
-    public sealed class DemoFirstPersonController : MonoBehaviour
+    public sealed class DemoFirstPersonController : MonoBehaviour, IPlayerView
     {
         public Camera playerCamera;
         public float moveSpeed = 3.5f;
@@ -17,6 +17,7 @@ namespace Seans.Missions
         private float _pitch;
         private float _verticalVelocity;
         private string _prompt;
+        private GUIStyle _promptStyle;
 
         private void Awake()
         {
@@ -37,6 +38,11 @@ namespace Seans.Missions
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+        }
+
+        public void SetInputEnabled(bool value)
+        {
+            enabled = value;
         }
 
         private void Update()
@@ -156,7 +162,7 @@ namespace Seans.Missions
                 return;
             }
 
-            float size = 4f;
+            float size = 6f;
             GUI.color = Color.white;
             GUI.DrawTexture(
                 new Rect(
@@ -166,12 +172,33 @@ namespace Seans.Missions
                     size),
                 Texture2D.whiteTexture);
 
-            if (!string.IsNullOrEmpty(_prompt))
+            if (string.IsNullOrEmpty(_prompt))
             {
-                GUI.Label(
-                    new Rect(Screen.width * 0.5f - 150f, Screen.height * 0.5f + 20f, 300f, 30f),
-                    "[E] " + _prompt);
+                return;
             }
+
+            if (_promptStyle == null)
+            {
+                _promptStyle = new GUIStyle(GUI.skin.label)
+                {
+                    fontSize = 20,
+                    alignment = TextAnchor.MiddleCenter
+                };
+                _promptStyle.normal.textColor = Color.white;
+            }
+
+            string text = "[E] " + _prompt;
+            Vector2 textSize = _promptStyle.CalcSize(new GUIContent(text));
+            Rect rect = new Rect(
+                Screen.width * 0.5f - (textSize.x + 32f) * 0.5f,
+                Screen.height * 0.5f + 28f,
+                textSize.x + 32f,
+                textSize.y + 16f);
+
+            GUI.color = new Color(0f, 0f, 0f, 0.65f);
+            GUI.DrawTexture(rect, Texture2D.whiteTexture);
+            GUI.color = Color.white;
+            GUI.Label(rect, text, _promptStyle);
         }
     }
 }

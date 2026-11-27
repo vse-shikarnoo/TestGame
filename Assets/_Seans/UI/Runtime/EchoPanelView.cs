@@ -13,6 +13,26 @@ namespace Seans.UI
         public Button latchButton;
         public Text statusText;
         public Text findingsText;
+        public float uiScale = 1.6f;
+
+        private void Awake()
+        {
+            ApplyUiScale();
+        }
+
+        private void ApplyUiScale()
+        {
+            if (uiScale <= 0f)
+            {
+                return;
+            }
+
+            CanvasScaler scaler = GetComponent<CanvasScaler>();
+            if (scaler != null && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize)
+            {
+                scaler.referenceResolution = new Vector2(1920f / uiScale, 1080f / uiScale);
+            }
+        }
 
         private void Start()
         {

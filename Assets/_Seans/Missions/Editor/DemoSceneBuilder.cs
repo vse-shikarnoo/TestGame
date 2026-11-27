@@ -254,7 +254,8 @@ namespace Seans.Missions.Editor
 
             CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.referenceResolution = new Vector2(1200f, 675f);
+            scaler.matchWidthOrHeight = 0.5f;
 
             Image background = CreateImage("Background", canvasObject.transform, new Color(0.06f, 0.07f, 0.09f, 1f));
             background.raycastTarget = false;
