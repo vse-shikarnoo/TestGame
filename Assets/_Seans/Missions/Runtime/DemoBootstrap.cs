@@ -2,6 +2,8 @@ using Seans.Core;
 using Seans.Puzzles;
 using Seans.UI;
 using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace Seans.Missions
 {
@@ -12,6 +14,8 @@ namespace Seans.Missions
         public Light rewardLight;
         public PatientSwitch patientSwitch;
         public RoleViewSwitcher roleSwitcher;
+
+        private GUIStyle _hintStyle;
 
         private void Start()
         {
@@ -29,6 +33,50 @@ namespace Seans.Missions
                 session.IsPuzzleSolved(puzzle.Step.puzzleId))
             {
                 ApplySolvedVisuals();
+            }
+        }
+
+        private void Update()
+        {
+            if (Keyboard.current != null && Keyboard.current.f9Key.wasPressedThisFrame)
+            {
+                ResetDemo();
+            }
+        }
+
+        private void OnGUI()
+        {
+            if (_hintStyle == null)
+            {
+                _hintStyle = new GUIStyle(GUI.skin.label)
+                {
+                    fontSize = 14,
+                    alignment = TextAnchor.UpperRight
+                };
+                _hintStyle.normal.textColor = new Color(1f, 1f, 1f, 0.6f);
+            }
+
+            GUI.Label(
+                new Rect(Screen.width - 330f, 10f, 320f, 24f),
+                "F9 — сбросить демо",
+                _hintStyle);
+        }
+
+        public void ResetDemo()
+        {
+            if (session != null)
+            {
+                session.ResetSave();
+            }
+
+            Scene active = SceneManager.GetActiveScene();
+            if (active.buildIndex >= 0)
+            {
+                SceneManager.LoadScene(active.buildIndex);
+            }
+            else
+            {
+                SceneManager.LoadScene(active.name);
             }
         }
 

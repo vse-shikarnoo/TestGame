@@ -263,7 +263,7 @@ namespace Seans.Missions.Editor
             Text title = CreateText("Title", canvasObject.transform, "ЭХО · АРХИВ 1932", 34, TextAnchor.UpperLeft);
             SetRect(title.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(48f, -40f), new Vector2(900f, 60f));
 
-            Text hint = CreateText("Hint", canvasObject.transform, "Tab — сменить роль. E — открыть защёлку.", 20, TextAnchor.UpperLeft);
+            Text hint = CreateText("Hint", canvasObject.transform, "Tab — сменить роль. E — открыть защёлку. F9 — сбросить демо.", 20, TextAnchor.UpperLeft);
             hint.color = new Color(0.7f, 0.7f, 0.7f);
             SetRect(hint.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(48f, -105f), new Vector2(900f, 40f));
 
