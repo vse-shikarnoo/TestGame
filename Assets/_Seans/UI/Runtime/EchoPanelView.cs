@@ -22,15 +22,12 @@ namespace Seans.UI
 
         private void ApplyUiScale()
         {
-            if (uiScale <= 0f)
-            {
-                return;
-            }
-
+            float scale = uiScale > 0f ? uiScale : 1.6f;
             CanvasScaler scaler = GetComponent<CanvasScaler>();
             if (scaler != null && scaler.uiScaleMode == CanvasScaler.ScaleMode.ScaleWithScreenSize)
             {
-                scaler.referenceResolution = new Vector2(1920f / uiScale, 1080f / uiScale);
+                scaler.referenceResolution = new Vector2(1920f / scale, 1080f / scale);
+                scaler.matchWidthOrHeight = 0.5f;
             }
         }
 
