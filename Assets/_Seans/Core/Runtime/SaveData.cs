@@ -12,6 +12,7 @@ namespace Seans.Core
         public int trust;
         public string checkpointId = string.Empty;
         public List<string> solvedPuzzles = new List<string>();
+        public List<string> flags = new List<string>();
         public List<FindingRecord> findings = new List<FindingRecord>();
         public List<GameEvent> journal = new List<GameEvent>();
     }

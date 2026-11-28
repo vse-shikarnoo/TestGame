@@ -7,6 +7,8 @@ namespace Seans.Puzzles
     {
         private readonly Dictionary<PlayerRole, Dictionary<string, string>> _inputs =
             new Dictionary<PlayerRole, Dictionary<string, string>>();
+        private readonly Dictionary<PlayerRole, Dictionary<string, List<string>>> _sequences =
+            new Dictionary<PlayerRole, Dictionary<string, List<string>>>();
 
         public FindingsRegistry Findings { get; private set; }
 
@@ -30,6 +32,64 @@ namespace Seans.Puzzles
             }
 
             sideInputs[key] = value ?? string.Empty;
+        }
+
+        public void AppendInput(PlayerRole side, string key, string value)
+        {
+            if (string.IsNullOrEmpty(key))
+            {
+                return;
+            }
+
+            Dictionary<string, List<string>> sideSequences;
+            if (!_sequences.TryGetValue(side, out sideSequences))
+            {
+                sideSequences = new Dictionary<string, List<string>>();
+                _sequences.Add(side, sideSequences);
+            }
+
+            List<string> sequence;
+            if (!sideSequences.TryGetValue(key, out sequence))
+            {
+                sequence = new List<string>();
+                sideSequences.Add(key, sequence);
+            }
+
+            sequence.Add(value ?? string.Empty);
+        }
+
+        public IReadOnlyList<string> GetSequence(PlayerRole side, string key)
+        {
+            if (string.IsNullOrEmpty(key))
+            {
+                return null;
+            }
+
+            Dictionary<string, List<string>> sideSequences;
+            List<string> sequence;
+            if (_sequences.TryGetValue(side, out sideSequences) &&
+                sideSequences.TryGetValue(key, out sequence))
+            {
+                return sequence;
+            }
+
+            return null;
+        }
+
+        public void ClearSequence(PlayerRole side, string key)
+        {
+            if (string.IsNullOrEmpty(key))
+            {
+                return;
+            }
+
+            Dictionary<string, List<string>> sideSequences;
+            List<string> sequence;
+            if (_sequences.TryGetValue(side, out sideSequences) &&
+                sideSequences.TryGetValue(key, out sequence))
+            {
+                sequence.Clear();
+            }
         }
 
         public bool TryGetInput(PlayerRole side, string key, out string value)

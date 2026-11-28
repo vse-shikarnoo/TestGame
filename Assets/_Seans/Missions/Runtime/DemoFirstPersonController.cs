@@ -18,6 +18,7 @@ namespace Seans.Missions
         private float _verticalVelocity;
         private string _prompt;
         private GUIStyle _promptStyle;
+        private IHoldInteractable _activeHold;
 
         private void Awake()
         {
@@ -36,6 +37,7 @@ namespace Seans.Missions
 
         private void OnDisable()
         {
+            CancelActiveHold();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
@@ -60,6 +62,7 @@ namespace Seans.Missions
 
             if (Cursor.lockState != CursorLockMode.Locked)
             {
+                CancelActiveHold();
                 if (Mouse.current.leftButton.wasPressedThisFrame)
                 {
                     Cursor.lockState = CursorLockMode.Locked;
@@ -132,6 +135,7 @@ namespace Seans.Missions
             _prompt = string.Empty;
             if (playerCamera == null)
             {
+                CancelActiveHold();
                 return;
             }
 
@@ -139,8 +143,41 @@ namespace Seans.Missions
             RaycastHit hit;
             if (!Physics.Raycast(ray, out hit, interactDistance, interactMask, QueryTriggerInteraction.Ignore))
             {
+                CancelActiveHold();
                 return;
             }
+
+            IHoldInteractable hold = hit.collider.GetComponentInParent<IHoldInteractable>();
+            if (hold != null)
+            {
+                if (_activeHold != null && !ReferenceEquals(_activeHold, hold))
+                {
+                    CancelActiveHold();
+                }
+
+                _activeHold = hold;
+                _prompt = hold.InteractionPrompt;
+
+                if (Keyboard.current.eKey.wasPressedThisFrame)
+                {
+                    hold.HoldStart(gameObject);
+                }
+
+                if (Keyboard.current.eKey.isPressed)
+                {
+                    hold.HoldTick(gameObject, Time.deltaTime);
+                }
+
+                if (Keyboard.current.eKey.wasReleasedThisFrame)
+                {
+                    hold.HoldCancel(gameObject);
+                    _activeHold = null;
+                }
+
+                return;
+            }
+
+            CancelActiveHold();
 
             IInteractable interactable = hit.collider.GetComponentInParent<IInteractable>();
             if (interactable == null)
@@ -153,6 +190,17 @@ namespace Seans.Missions
             {
                 interactable.Interact(gameObject);
             }
+        }
+
+        private void CancelActiveHold()
+        {
+            if (_activeHold == null)
+            {
+                return;
+            }
+
+            _activeHold.HoldCancel(gameObject);
+            _activeHold = null;
         }
 
         private void OnGUI()

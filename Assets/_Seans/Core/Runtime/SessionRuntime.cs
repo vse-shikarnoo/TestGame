@@ -66,6 +66,16 @@ namespace Seans.Core
             State.MarkPuzzleSolved(puzzleId);
         }
 
+        public bool HasFlag(string flag)
+        {
+            return State.HasFlag(flag);
+        }
+
+        public bool SetFlag(string flag)
+        {
+            return State.SetFlag(flag);
+        }
+
         public bool SaveCheckpoint(string checkpointId)
         {
             State.CheckpointId = checkpointId ?? string.Empty;
@@ -81,6 +91,7 @@ namespace Seans.Core
                 trust = State.Trust,
                 checkpointId = State.CheckpointId,
                 solvedPuzzles = new List<string>(State.SolvedPuzzles),
+                flags = new List<string>(State.Flags),
                 findings = Findings.Snapshot(),
                 journal = new List<GameEvent>(Journal.Events)
             };
@@ -101,6 +112,7 @@ namespace Seans.Core
             State.Trust = data.trust;
             State.CheckpointId = data.checkpointId ?? string.Empty;
             State.SolvedPuzzles = new List<string>(data.solvedPuzzles);
+            State.Flags = new List<string>(data.flags ?? new List<string>());
             Findings.Load(data.findings);
 
             for (int i = 0; i < data.journal.Count; i++)

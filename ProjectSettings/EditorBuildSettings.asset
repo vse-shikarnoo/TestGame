@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Seans/Missions/Demo/Scenes/Demo_TwoWorlds.unity
     guid: 3a5e9531abea92842b4e120e6df5b261
+  - enabled: 1
+    path: Assets/_Seans/Missions/Mission01/Scenes/Mission01_Awakening.unity
+    guid: 20300351c229c6440bc34cddf6a97cf6
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

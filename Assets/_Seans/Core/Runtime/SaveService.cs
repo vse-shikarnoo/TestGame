@@ -124,6 +124,11 @@ namespace Seans.Core
                 data.solvedPuzzles = new List<string>();
             }
 
+            if (data.flags == null)
+            {
+                data.flags = new List<string>();
+            }
+
             if (data.findings == null)
             {
                 data.findings = new List<FindingRecord>();

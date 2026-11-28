@@ -39,6 +39,7 @@ namespace Seans.Tests
                 checkpointId = "checkpoint.demo"
             };
             data.solvedPuzzles.Add("demo.two_worlds");
+            data.flags.Add("demo.key_taken");
             data.findings.Add(new FindingRecord("finding.demo", "on"));
             data.journal.Add(new GameEvent("puzzle.solved", PlayerRole.Patient, "demo.two_worlds", "event-1"));
 
@@ -51,6 +52,8 @@ namespace Seans.Tests
             Assert.AreEqual(4, loaded.trust);
             Assert.AreEqual("checkpoint.demo", loaded.checkpointId);
             Assert.AreEqual(1, loaded.solvedPuzzles.Count);
+            Assert.AreEqual(1, loaded.flags.Count);
+            Assert.AreEqual("demo.key_taken", loaded.flags[0]);
             Assert.AreEqual(1, loaded.findings.Count);
             Assert.AreEqual(1, loaded.journal.Count);
             Assert.AreEqual("event-1", loaded.journal[0].id);

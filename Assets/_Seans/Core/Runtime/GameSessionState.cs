@@ -10,6 +10,7 @@ namespace Seans.Core
         public int Trust;
         public string CheckpointId = string.Empty;
         public List<string> SolvedPuzzles = new List<string>();
+        public List<string> Flags = new List<string>();
 
         public bool IsPuzzleSolved(string puzzleId)
         {
@@ -22,6 +23,22 @@ namespace Seans.Core
             {
                 SolvedPuzzles.Add(puzzleId);
             }
+        }
+
+        public bool HasFlag(string flag)
+        {
+            return !string.IsNullOrEmpty(flag) && Flags.Contains(flag);
+        }
+
+        public bool SetFlag(string flag)
+        {
+            if (string.IsNullOrEmpty(flag) || Flags.Contains(flag))
+            {
+                return false;
+            }
+
+            Flags.Add(flag);
+            return true;
         }
     }
 }

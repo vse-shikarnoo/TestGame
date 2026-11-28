@@ -9,6 +9,7 @@ namespace Seans.Puzzles
         public PuzzleStep step;
         public SessionRuntime session;
         public bool saveOnSolve = true;
+        public bool writeCheckpoint = true;
 
         private PuzzleContext _context;
         private bool _solved;
@@ -16,6 +17,11 @@ namespace Seans.Puzzles
         public PuzzleStep Step
         {
             get { return step; }
+        }
+
+        public bool IsSolved
+        {
+            get { return _solved; }
         }
 
         public event Action Solved;
@@ -46,6 +52,24 @@ namespace Seans.Puzzles
 
         public void SubmitInput(PlayerRole side, string key, string value)
         {
+            Submit(side, key, value, false);
+        }
+
+        public void SubmitSequenceInput(PlayerRole side, string key, string value)
+        {
+            Submit(side, key, value, true);
+        }
+
+        public void ClearSequence(PlayerRole side, string key)
+        {
+            if (_context != null)
+            {
+                _context.ClearSequence(side, key);
+            }
+        }
+
+        private void Submit(PlayerRole side, string key, string value, bool append)
+        {
             if (_solved || step == null || session == null)
             {
                 return;
@@ -56,7 +80,14 @@ namespace Seans.Puzzles
                 _context = new PuzzleContext(session.Findings);
             }
 
-            _context.SetInput(side, key, value);
+            if (append)
+            {
+                _context.AppendInput(side, key, value);
+            }
+            else
+            {
+                _context.SetInput(side, key, value);
+            }
 
             PuzzleInputPayload payload = new PuzzleInputPayload(side, key, value);
             session.Publish(new GameEvent("puzzle.input", side, JsonUtility.ToJson(payload)));
@@ -93,6 +124,18 @@ namespace Seans.Puzzles
                 }
             }
 
+            if (step.flagsOnSolve != null)
+            {
+                for (int i = 0; i < step.flagsOnSolve.Length; i++)
+                {
+                    string flag = step.flagsOnSolve[i];
+                    if (!string.IsNullOrEmpty(flag))
+                    {
+                        session.SetFlag(flag);
+                    }
+                }
+            }
+
             session.Publish(new GameEvent("puzzle.solved", session.State.Role, step.puzzleId));
 
             if (step.eventsOnSolve != null)
@@ -109,7 +152,14 @@ namespace Seans.Puzzles
 
             if (saveOnSolve)
             {
-                session.SaveCheckpoint("checkpoint." + step.puzzleId);
+                if (writeCheckpoint)
+                {
+                    session.SaveCheckpoint("checkpoint." + step.puzzleId);
+                }
+                else
+                {
+                    session.Save();
+                }
             }
 
             Solved?.Invoke();
